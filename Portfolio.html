@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valluru Praveen Kumar Reddy — Java Full Stack Developer</title>
+<meta name="description" content="Portfolio of Valluru Praveen Kumar Reddy, Java Full Stack Developer — React.js, Spring Boot, SQL." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+  :root{
+    --bg:#080B14;
+    --bg-soft:#0D1220;
+    --glass:rgba(255,255,255,0.035);
+    --glass-hover:rgba(255,255,255,0.06);
+    --glass-border:rgba(255,255,255,0.09);
+    --violet:#8B7FFB;
+    --cyan:#4FD8D0;
+    --coral:#FF8A65;
+    --text:#F1F2F7;
+    --text-dim:#9299B5;
+    --text-faint:#565C77;
+    --display:'Space Grotesk',sans-serif;
+    --body:'IBM Plex Sans',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    cursor:default;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--violet); color:#080B14;}
+  :focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:4px;}
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--violet),var(--cyan)); border-radius:6px;}
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px; position:relative; z-index:2;}
+  section{padding:120px 0; position:relative;}
+  @media (max-width:760px){ section{padding:76px 0;} }
+
+  h1,h2,h3{font-family:var(--display); margin:0; font-weight:700;}
+
+  .grad-text{
+    background:linear-gradient(120deg, var(--violet), var(--cyan) 60%, var(--coral));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  /* ---------- ambient background: grain + orbs ---------- */
+  .noise{
+    position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.035;
+    background-image:radial-gradient(circle, #fff 0.6px, transparent 0.6px);
+    background-size:3px 3px;
+  }
+  .orb{
+    position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0;
+    animation:drift 22s ease-in-out infinite alternate;
+  }
+  .orb1{width:520px; height:520px; background:var(--violet); opacity:0.16; top:-10%; left:-10%;}
+  .orb2{width:460px; height:460px; background:var(--cyan); opacity:0.12; top:30%; right:-12%; animation-delay:-6s;}
+  .orb3{width:400px; height:400px; background:var(--coral); opacity:0.10; bottom:-10%; left:20%; animation-delay:-12s;}
+  @keyframes drift{
+    0%{transform:translate(0,0) scale(1);}
+    100%{transform:translate(40px,-30px) scale(1.08);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .orb{animation:none;} html{scroll-behavior:auto;}
+  }
+
+  /* ---------- cursor glow ---------- */
+  .cursor-glow{
+    position:fixed; width:340px; height:340px; border-radius:50%; pointer-events:none; z-index:1;
+    background:radial-gradient(circle, rgba(139,127,251,0.10), transparent 70%);
+    transform:translate(-50%,-50%);
+    transition:opacity 0.3s; will-change:transform;
+  }
+  @media (max-width:900px){ .cursor-glow{display:none;} }
+
+  /* ---------- scroll progress ---------- */
+  .scroll-bar{
+    position:fixed; top:0; left:0; height:3px; z-index:100;
+    background:linear-gradient(90deg, var(--violet), var(--cyan), var(--coral));
+    transition:width 0.1s linear;
+  }
+
+  /* ---------- nav ---------- */
+  nav.topnav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(8,11,20,0.65);
+    border-bottom:1px solid var(--glass-border);
+  }
+  .nav-inner{max-width:1120px; margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between;}
+  .nav-logo{
+    width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(135deg, var(--violet), var(--cyan));
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--display); font-weight:700; font-size:13px; color:#080B14;
+  }
+  .nav-brand{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:13px; color:var(--text-dim);}
+  .nav-links{display:flex; gap:26px; list-style:none; margin:0; padding:0;}
+  .nav-links a{font-family:var(--mono); font-size:13px; color:var(--text-dim); text-decoration:none; transition:color 0.2s; position:relative;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-toggle{display:none; background:none; border:1px solid var(--glass-border); color:var(--text); padding:8px 10px; border-radius:6px; font-family:var(--mono); cursor:pointer;}
+  @media (max-width:780px){
+    .nav-links{position:absolute; top:100%; left:0; right:0; background:var(--bg-soft); flex-direction:column; gap:0; border-bottom:1px solid var(--glass-border); max-height:0; overflow:hidden; transition:max-height 0.25s ease;}
+    .nav-links.open{max-height:420px;}
+    .nav-links a{display:block; padding:14px 28px; border-top:1px solid var(--glass-border);}
+    .nav-toggle{display:block;}
+  }
+
+  .code-label{font-family:var(--mono); font-size:13px; color:var(--cyan); margin:0 0 16px 0;}
+  .code-label::before{content:'const section = '; color:var(--text-faint);}
+  .code-label::after{content:';'; color:var(--text-faint);}
+
+  .glass{
+    background:var(--glass); border:1px solid var(--glass-border); border-radius:16px;
+    backdrop-filter:blur(10px);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:168px 0 90px 0;}
+  .hero-inner{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  @media (max-width:960px){ .hero-inner{grid-template-columns:1fr;} }
+  .hero-eyebrow{
+    font-family:var(--mono); font-size:12.5px; color:var(--cyan); display:inline-flex; align-items:center; gap:9px;
+    margin-bottom:22px; border:1px solid var(--glass-border); padding:7px 14px; border-radius:99px; background:var(--glass);
+  }
+  .hero-eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan);}
+  .hero h1{font-size:clamp(38px,5.6vw,58px); line-height:1.06; letter-spacing:-0.015em; margin-bottom:18px;}
+  .hero-role{font-family:var(--mono); font-size:18px; color:var(--text-dim); margin-bottom:22px; height:26px;}
+  .hero-role .cursor-blink{display:inline-block; width:2px; height:18px; background:var(--coral); margin-left:3px; vertical-align:middle; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .hero p.desc{font-size:16.5px; line-height:1.75; color:var(--text-dim); max-width:54ch; margin-bottom:32px;}
+  .hero-stats{display:flex; gap:30px; margin-bottom:36px; flex-wrap:wrap;}
+  .hero-stat b{display:block; font-family:var(--display); font-size:26px;}
+  .hero-stat span{font-family:var(--mono); font-size:11.5px; color:var(--text-faint);}
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:14px 24px; border-radius:9px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform 0.18s, box-shadow 0.18s, border-color 0.18s, background 0.18s;
+    border:1px solid transparent; cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary{background:linear-gradient(120deg, var(--violet), var(--cyan)); color:#080B14; font-weight:600;}
+  .btn-primary:hover{box-shadow:0 10px 30px -8px rgba(139,127,251,0.6);}
+  .btn-ghost{border-color:var(--glass-border); color:var(--text); background:var(--glass);}
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  /* code editor mockup */
+  .editor{border-radius:14px; overflow:hidden; box-shadow:0 30px 70px -20px rgba(0,0,0,0.6);}
+  .editor-bar{display:flex; align-items:center; gap:8px; padding:12px 16px; background:rgba(255,255,255,0.04); border-bottom:1px solid var(--glass-border);}
+  .editor-dot{width:11px; height:11px; border-radius:50%;}
+  .editor-tab{font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-left:12px; padding:5px 12px; border-radius:6px 6px 0 0; background:rgba(255,255,255,0.05);}
+  .editor-body{padding:22px 20px; font-family:var(--mono); font-size:13px; line-height:1.85; color:var(--text-dim);}
+  .editor-body .ln{color:var(--text-faint); display:inline-block; width:20px; user-select:none;}
+  .kw{color:var(--violet);} .str{color:var(--cyan);} .fn{color:var(--coral);} .com{color:var(--text-faint); font-style:italic;} .cls{color:#F1F2F7;}
+
+  /* marquee */
+  .marquee-wrap{border-top:1px solid var(--glass-border); border-bottom:1px solid var(--glass-border); background:var(--glass); padding:18px 0; overflow:hidden;}
+  .marquee-track{display:flex; gap:48px; width:max-content; animation:scroll-left 26s linear infinite;}
+  @keyframes scroll-left{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .marquee-item{font-family:var(--mono); font-size:14px; color:var(--text-faint); display:flex; align-items:center; gap:10px; white-space:nowrap;}
+  .marquee-item b{color:var(--text-dim); font-weight:500;}
+
+  /* about bento */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:20px;}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .about-text{padding:32px;}
+  .about-text p{font-size:15.5px; line-height:1.85; color:var(--text-dim); margin-bottom:16px;}
+  .stat-cards{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .stat-card{padding:22px; transition:transform 0.2s, border-color 0.2s;}
+  .stat-card:hover{transform:translateY(-4px); border-color:var(--cyan);}
+  .stat-card b{font-family:var(--display); font-size:28px; display:block;}
+  .stat-card span{font-family:var(--mono); font-size:11px; color:var(--text-dim); display:block; margin-top:6px;}
+
+  /* skills */
+  .skill-groups{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media (max-width:860px){ .skill-groups{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .skill-groups{grid-template-columns:1fr;} }
+  .skill-group{padding:24px; transition:transform 0.2s, border-color 0.2s;}
+  .skill-group:hover{transform:translateY(-4px);}
+  .skill-group .swatch{width:28px; height:5px; border-radius:3px; margin-bottom:16px;}
+  .skill-group h3{font-family:var(--mono); font-size:12px; letter-spacing:0.05em; margin-bottom:14px; text-transform:uppercase; color:var(--text);}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{font-family:var(--mono); font-size:12px; color:var(--text-dim); border:1px solid var(--glass-border); border-radius:7px; padding:6px 11px; transition:all 0.2s;}
+  .tag:hover{color:var(--text); border-color:var(--cyan); transform:translateY(-2px);}
+
+  /* projects */
+  .project-list{display:flex; flex-direction:column; gap:22px;}
+  .project-card{
+    padding:32px; position:relative; overflow:hidden;
+    transition:transform 0.25s, border-color 0.25s;
+    display:grid; grid-template-columns:1fr auto; gap:24px; align-items:start;
+  }
+  .project-card:hover{transform:translateY(-5px); border-color:var(--violet);}
+  .project-card::before{
+    content:''; position:absolute; inset:0; opacity:0; transition:opacity 0.3s;
+    background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%), rgba(139,127,251,0.10), transparent 60%);
+    pointer-events:none;
+  }
+  .project-card:hover::before{opacity:1;}
+  @media (max-width:700px){ .project-card{grid-template-columns:1fr;} }
+  .project-head{display:flex; align-items:baseline; gap:12px; margin-bottom:12px; flex-wrap:wrap;}
+  .project-head h3{font-size:20px;}
+  .project-type{font-family:var(--mono); font-size:11px; color:var(--text-faint);}
+  .project-card ul{margin:16px 0 0 0; padding-left:18px; color:var(--text-dim); font-size:14.5px; line-height:1.75;}
+  .project-card ul li::marker{color:var(--coral);}
+  .project-link{
+    font-family:var(--mono); font-size:12.5px; color:var(--text); text-decoration:none; white-space:nowrap;
+    border:1px solid var(--glass-border); padding:10px 18px; border-radius:8px;
+    display:inline-flex; align-items:center; gap:6px; height:fit-content; transition:all 0.2s;
+    background:var(--glass);
+  }
+  .project-link:hover{border-color:var(--cyan); color:var(--cyan); transform:translateX(3px);}
+
+  /* terminal */
+  .terminal{max-width:760px; margin:0 auto; box-shadow:0 30px 80px -20px rgba(0,0,0,0.7);}
+  .terminal-body{padding:22px 24px; font-family:var(--mono); font-size:13.5px; line-height:1.9; min-height:260px; max-height:340px; overflow-y:auto;}
+  .terminal-line{white-space:pre-wrap; word-break:break-word;}
+  .terminal-line.prompt{color:var(--cyan);}
+  .terminal-line.out{color:var(--text-dim);}
+  .terminal-line.err{color:var(--coral);}
+  .term-chip-row{display:flex; gap:8px; flex-wrap:wrap; padding:0 24px 18px 24px;}
+  .term-chip{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim); border:1px solid var(--glass-border);
+    padding:7px 13px; border-radius:99px; cursor:pointer; background:rgba(255,255,255,0.03); transition:all 0.2s;
+  }
+  .term-chip:hover{border-color:var(--violet); color:var(--text);}
+  .term-input-row{display:flex; align-items:center; gap:8px; padding:14px 24px; border-top:1px solid var(--glass-border);}
+  .term-input-row span{font-family:var(--mono); color:var(--cyan); font-size:13px;}
+  .term-input-row input{
+    flex:1; background:none; border:none; outline:none; color:var(--text); font-family:var(--mono); font-size:13.5px;
+  }
+  .term-hint{text-align:center; font-family:var(--mono); font-size:12px; color:var(--text-faint); margin-top:16px;}
+
+  /* achievements bento */
+  .ach-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  @media (max-width:900px){ .ach-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .ach-grid{grid-template-columns:1fr;} }
+  .ach-card{padding:24px; transition:transform 0.2s, border-color 0.2s;}
+  .ach-card:hover{transform:translateY(-4px); border-color:var(--coral);}
+  .ach-card .ico{font-family:var(--mono); font-size:11px; color:var(--coral); margin-bottom:12px; display:block; letter-spacing:0.05em;}
+  .ach-card b{display:block; font-family:var(--display); font-size:18px; margin-bottom:6px;}
+  .ach-card span{font-size:13px; color:var(--text-dim); line-height:1.6;}
+
+  /* education timeline */
+  .edu-list{border-left:2px solid; border-image:linear-gradient(var(--violet),var(--cyan)) 1; padding-left:0;}
+  .edu-item{position:relative; padding:0 0 34px 30px;}
+  .edu-item:last-child{padding-bottom:0;}
+  .edu-item::before{
+    content:''; position:absolute; left:-7px; top:4px; width:11px; height:11px; border-radius:50%;
+    background:linear-gradient(135deg, var(--violet), var(--cyan)); box-shadow:0 0 0 5px var(--bg), 0 0 14px rgba(139,127,251,0.5);
+  }
+  .edu-item h3{font-size:17px; margin-bottom:3px;}
+  .edu-item .meta{font-family:var(--mono); font-size:12px; color:var(--text-faint); margin-bottom:5px;}
+  .edu-item .detail{font-size:13.5px; color:var(--text-dim);}
+
+  /* contact */
+  .contact-panel{padding:52px; text-align:center; position:relative; overflow:hidden;}
+  @media (max-width:600px){ .contact-panel{padding:34px 22px;} }
+  .contact-panel h2{font-size:clamp(26px,4.4vw,36px); margin-bottom:14px;}
+  .contact-panel p{color:var(--text-dim); font-size:15px; margin-bottom:32px;}
+  .contact-links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  footer{text-align:center; padding:40px 0; font-family:var(--mono); font-size:12px; color:var(--text-faint); border-top:1px solid var(--glass-border); margin-top:20px;}
+
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const {useState, useEffect, useRef, useCallback} = React;
+
+/* ---------- helpers ---------- */
+function useReveal(){
+  const ref = useRef(null);
+  useEffect(()=>{
+    const el = ref.current; if(!el) return;
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+    }, {threshold:0.15});
+    obs.observe(el);
+    return ()=>obs.disconnect();
+  },[]);
+  return ref;
+}
+function Reveal({children, className='', delay=0}){
+  const ref = useReveal();
+  return <div ref={ref} className={`reveal ${className}`} style={{transitionDelay:`${delay}ms`}}>{children}</div>;
+}
+
+function CursorGlow(){
+  const ref = useRef(null);
+  useEffect(()=>{
+    const move = (e)=>{
+      if(ref.current){
+        ref.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
+      }
+    };
+    window.addEventListener('mousemove', move);
+    return ()=>window.removeEventListener('mousemove', move);
+  },[]);
+  return <div className="cursor-glow" ref={ref}></div>;
+}
+
+function ScrollProgress(){
+  const [w, setW] = useState(0);
+  useEffect(()=>{
+    const onScroll = ()=>{
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+      setW(scrolled || 0);
+    };
+    window.addEventListener('scroll', onScroll);
+    return ()=>window.removeEventListener('scroll', onScroll);
+  },[]);
+  return <div className="scroll-bar" style={{width:`${w}%`}}></div>;
+}
+
+function Nav(){
+  const [open, setOpen] = useState(false);
+  const links = ['About','Skills','Projects','Console','Achievements','Education','Contact'];
+  return (
+    <nav className="topnav">
+      <div className="nav-inner">
+        <div className="nav-brand"><div className="nav-logo">VP</div>praveen.dev</div>
+        <ul className={`nav-links ${open?'open':''}`}>
+          {links.map(l=>(<li key={l}><a href={`#${l.toLowerCase()}`} onClick={()=>setOpen(false)}>{l}</a></li>))}
+        </ul>
+        <button className="nav-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle menu">{open?'✕':'☰'}</button>
+      </div>
+    </nav>
+  );
+}
+
+function RotatingRole(){
+  const roles = ['Java Full Stack Developer','React.js Engineer','450+ DSA Problems Solved','ServiceNow Certified Developer'];
+  const [idx, setIdx] = useState(0);
+  const [text, setText] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  useEffect(()=>{
+    const current = roles[idx];
+    let timeout;
+    if(!deleting && text.length < current.length){
+      timeout = setTimeout(()=>setText(current.slice(0, text.length+1)), 45);
+    } else if(!deleting && text.length === current.length){
+      timeout = setTimeout(()=>setDeleting(true), 1500);
+    } else if(deleting && text.length > 0){
+      timeout = setTimeout(()=>setText(current.slice(0, text.length-1)), 25);
+    } else if(deleting && text.length === 0){
+      setDeleting(false); setIdx((idx+1)%roles.length);
+    }
+    return ()=>clearTimeout(timeout);
+  },[text, deleting, idx]);
+  return <div className="hero-role">{text}<span className="cursor-blink"></span></div>;
+}
+
+function CodeEditor(){
+  return (
+    <div className="editor glass">
+      <div className="editor-bar">
+        <span className="editor-dot" style={{background:'#FF8A65'}}></span>
+        <span className="editor-dot" style={{background:'#FFD166'}}></span>
+        <span className="editor-dot" style={{background:'#4FD8D0'}}></span>
+        <span className="editor-tab">Developer.java</span>
+      </div>
+      <div className="editor-body">
+        <div><span className="ln">1</span><span className="kw">public class</span> <span className="cls">Developer</span> {'{'}</div>
+        <div><span className="ln">2</span>&nbsp;&nbsp;<span className="kw">private</span> String name = <span className="str">"Valluru Praveen Kumar Reddy"</span>;</div>
+        <div><span className="ln">3</span>&nbsp;&nbsp;<span className="kw">private</span> String role = <span className="str">"Java Full Stack Developer"</span>;</div>
+        <div><span className="ln">4</span>&nbsp;&nbsp;<span className="kw">private</span> String[] stack = {'{'}<span className="str">"Java"</span>, <span className="str">"React.js"</span>, <span className="str">"Spring"</span>, <span className="str">"SQL"</span>{'}'};</div>
+        <div><span className="ln">5</span>&nbsp;&nbsp;<span className="kw">private</span> <span className="kw">double</span> cgpa = <span className="fn">9.18</span>;</div>
+        <div><span className="ln">6</span></div>
+        <div><span className="ln">7</span>&nbsp;&nbsp;<span className="com">// 450+ DSA problems solved on LeetCode</span></div>
+        <div><span className="ln">8</span>&nbsp;&nbsp;<span className="kw">public</span> <span className="kw">boolean</span> <span className="fn">isReadyForSDE</span>() {'{'}</div>
+        <div><span className="ln">9</span>&nbsp;&nbsp;&nbsp;&nbsp;<span className="kw">return</span> <span className="fn">true</span>;</div>
+        <div><span className="ln">10</span>&nbsp;&nbsp;{'}'}</div>
+        <div><span className="ln">11</span>{'}'}</div>
+      </div>
+    </div>
+  );
+}
+
+function Hero(){
+  return (
+    <section className="hero" id="top">
+      <div className="wrap hero-inner">
+        <div>
+          <div className="hero-eyebrow"><span className="dot"></span>AVAILABLE FOR SDE ROLES · GRAD 2027</div>
+          <h1>Valluru Praveen<br/>Kumar <span className="grad-text">Reddy</span></h1>
+          <RotatingRole/>
+          <p className="desc">
+            I build production-style web applications end to end — responsive React
+            interfaces backed by Java, Spring, and SQL. 450+ DSA problems solved,
+            two ServiceNow platform certifications earned, and a genuine love for clean code.
+          </p>
+          <div className="hero-stats">
+            <div className="hero-stat"><b className="grad-text">9.18</b><span>CGPA / 10</span></div>
+            <div className="hero-stat"><b className="grad-text">450+</b><span>DSA SOLVED</span></div>
+            <div className="hero-stat"><b className="grad-text">2</b><span>CERTIFICATIONS</span></div>
+          </div>
+          <div className="btn-row">
+            <a className="btn btn-primary" href="#projects">View Projects</a>
+            <a className="btn btn-ghost" href="#console">Try My Console →</a>
+          </div>
+        </div>
+        <CodeEditor/>
+      </div>
+    </section>
+  );
+}
+
+function Marquee(){
+  const items = ['Java','React.js','Spring Boot','SQL','REST APIs','JDBC','Git','GitHub','Postman','JavaScript','HTML','CSS'];
+  const doubled = [...items, ...items];
+  return (
+    <div className="marquee-wrap">
+      <div className="marquee-track">
+        {doubled.map((t,i)=>(
+          <div className="marquee-item" key={i}><b>{t}</b> ✦</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function About(){
+  return (
+    <section id="about">
+      <div className="wrap">
+        <Reveal>
+        <p className="code-label">About</p>
+        <div className="about-grid">
+          <div className="about-text glass">
+            <p>
+              I'm a Computer Science undergraduate at Mohan Babu University, expected to graduate in 2027
+              with a CGPA of 9.18/10. My focus is full-stack development — React.js on the frontend,
+              Java and the Spring framework on the backend, connected through REST APIs and SQL.
+            </p>
+            <p>
+              Alongside coursework, I've solved 450+ Data Structures and Algorithms problems on LeetCode
+              and earned dual ServiceNow certifications (CSA, CAD), sharpening both my analytical thinking
+              and my exposure to enterprise platform development. I'm currently deepening my Spring Boot
+              skills and looking for a Software Development Engineer role where I can keep writing clean,
+              maintainable code and keep learning fast.
+            </p>
+          </div>
+          <div className="stat-cards">
+            <div className="stat-card glass"><b>Java</b><span>Primary backend language</span></div>
+            <div className="stat-card glass"><b>React.js</b><span>Primary frontend library</span></div>
+            <div className="stat-card glass"><b>DBMS</b><span>OS · Computer Networks</span></div>
+            <div className="stat-card glass"><b>Git</b><span>GitHub · Postman · VS Code</span></div>
+          </div>
+        </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Skills(){
+  const groups = [
+    {title:'Languages', color:'var(--violet)', items:['Java','SQL','JavaScript']},
+    {title:'Web Technologies', color:'var(--cyan)', items:['React.js','HTML','CSS','REST APIs','JDBC']},
+    {title:'Frameworks', color:'var(--coral)', items:['Spring Framework','Spring Boot (learning)']},
+    {title:'Core Subjects', color:'var(--violet)', items:['DBMS','Operating Systems','Computer Networks']},
+    {title:'Tools & Platforms', color:'var(--cyan)', items:['Git','GitHub','Eclipse','VS Code','STS','SQL Workbench','Postman']},
+  ];
+  return (
+    <section id="skills" style={{background:'var(--bg-soft)'}}>
+      <div className="wrap">
+        <Reveal>
+        <p className="code-label">Skills</p>
+        <div className="skill-groups">
+          {groups.map((g,i)=>(
+            <Reveal key={g.title} delay={i*70}>
+              <div className="skill-group glass">
+                <div className="swatch" style={{background:g.color}}></div>
+                <h3>{g.title}</h3>
+                <div className="tag-row">{g.items.map(it=><span className="tag" key={it}>{it}</span>)}</div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function ProjectCard({p}){
+  const ref = useRef(null);
+  const onMove = (e)=>{
+    const rect = ref.current.getBoundingClientRect();
+    ref.current.style.setProperty('--mx', `${e.clientX-rect.left}px`);
+    ref.current.style.setProperty('--my', `${e.clientY-rect.top}px`);
+  };
+  return (
+    <div className="project-card glass" ref={ref} onMouseMove={onMove}>
+      <div>
+        <div className="project-head">
+          <h3>{p.name}</h3>
+          <span className="project-type">{p.type}</span>
+        </div>
+        <div className="tag-row">{p.tech.map(t=><span className="tag" key={t}>{t}</span>)}</div>
+        <ul>{p.points.map((pt,i)=><li key={i}>{pt}</li>)}</ul>
+      </div>
+      <a className="project-link" href="https://github.com/vallurupraveenreddy" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+    </div>
+  );
+}
+
+function Projects(){
+  const projects = [
+    {name:'Food Ordering Web Application', type:'Personal Project', tech:['React.js','JavaScript','HTML','CSS'],
+      points:[
+        'Built a responsive food ordering web application with cart functionality and real-time pricing.',
+        'Designed reusable React components, improving UI consistency and reducing code duplication.',
+        'Enhanced overall user experience through optimized, responsive component structure.',
+      ]},
+    {name:'E-Commerce Website', type:'Personal Project', tech:['React.js','HTML','CSS','JavaScript'],
+      points:[
+        'Developed a multi-page e-commerce website using React.js with product filtering and cart management.',
+        'Designed fully responsive layouts for a consistent experience across desktop and mobile.',
+        'Optimized page performance and navigation, improving load times and overall usability.',
+      ]},
+  ];
+  return (
+    <section id="projects">
+      <div className="wrap">
+        <Reveal>
+        <p className="code-label">Projects</p>
+        <div className="project-list">
+          {projects.map(p=><ProjectCard p={p} key={p.name}/>)}
+        </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function RecruiterConsole(){
+  const initial = [
+    {type:'out', text:'Recruiter Console v1.0 — type a command or click a chip below.'},
+    {type:'out', text:"Try: whoami · skills · achievements · contact · help"},
+  ];
+  const [lines, setLines] = useState(initial);
+  const [input, setInput] = useState('');
+  const bodyRef = useRef(null);
+
+  const responses = {
+    whoami: "Valluru Praveen Kumar Reddy — Java Full Stack Developer. CS undergrad, CGPA 9.18/10, expected grad 2027. Based in Kadapa, Andhra Pradesh, India.",
+    skills: "Languages: Java, SQL, JavaScript | Web: React.js, HTML, CSS, REST APIs, JDBC | Frameworks: Spring, Spring Boot (learning) | Tools: Git, GitHub, Eclipse, VS Code, Postman.",
+    projects: "1) Food Ordering Web App — React.js cart + real-time pricing.  2) E-Commerce Website — React.js multi-page store with filtering & cart. Full details are in the Projects section above.",
+    achievements: "450+ DSA problems solved on LeetCode. ServiceNow Certified System Administrator (CSA). ServiceNow Certified Application Developer (CAD).",
+    education: "B.Tech Computer Science @ Mohan Babu University (Expected 2027, CGPA 9.18). Intermediate: Sri Chaitanya Jr College, 95.8%. SSC: Sri Chaitanya, 100%.",
+    contact: "Email: vallurupraveenreddy11112005@gmail.com | Phone: +91 9390701369 | LinkedIn & GitHub linked in the Contact section below.",
+    help: "Available commands: whoami, skills, projects, achievements, education, contact, clear, help.",
+  };
+
+  const runCommand = (cmdRaw)=>{
+    const cmd = cmdRaw.trim().toLowerCase();
+    if(!cmd) return;
+    let newLines = [...lines, {type:'prompt', text:`praveen@portfolio:~$ ${cmdRaw}`}];
+    if(cmd === 'clear'){ setLines([]); setInput(''); return; }
+    if(responses[cmd]){
+      newLines.push({type:'out', text:responses[cmd]});
+    } else {
+      newLines.push({type:'err', text:`command not found: ${cmdRaw} — type 'help' to see available commands.`});
+    }
+    setLines(newLines);
+    setInput('');
+  };
+
+  useEffect(()=>{
+    if(bodyRef.current){ bodyRef.current.scrollTop = bodyRef.current.scrollHeight; }
+  },[lines]);
+
+  const chips = ['whoami','skills','projects','achievements','education','contact'];
+
+  return (
+    <section id="console" style={{background:'var(--bg-soft)'}}>
+      <div className="wrap">
+        <Reveal>
+        <p className="code-label">Recruiter_Console</p>
+        <div className="terminal glass">
+          <div className="editor-bar">
+            <span className="editor-dot" style={{background:'#FF8A65'}}></span>
+            <span className="editor-dot" style={{background:'#FFD166'}}></span>
+            <span className="editor-dot" style={{background:'#4FD8D0'}}></span>
+            <span className="editor-tab">recruiter@console</span>
+          </div>
+          <div className="terminal-body" ref={bodyRef}>
+            {lines.map((l,i)=>(
+              <div className={`terminal-line ${l.type}`} key={i}>{l.text}</div>
+            ))}
+          </div>
+          <div className="term-chip-row">
+            {chips.map(c=>(
+              <span className="term-chip" key={c} onClick={()=>runCommand(c)}>{c}</span>
+            ))}
+            <span className="term-chip" onClick={()=>setLines([])}>clear</span>
+          </div>
+          <div className="term-input-row">
+            <span>$</span>
+            <input
+              value={input}
+              onChange={e=>setInput(e.target.value)}
+              onKeyDown={e=>{ if(e.key==='Enter') runCommand(input); }}
+              placeholder="type a command and press enter…"
+              aria-label="Terminal command input"
+            />
+          </div>
+        </div>
+        <p className="term-hint">This console is fully interactive — go ahead, try a command.</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Achievements(){
+  const items = [
+    {ico:'LEETCODE', title:'450+ Problems', desc:'Data Structures & Algorithms solved.'},
+    {ico:'SERVICENOW', title:'CSA Certified', desc:'Certified System Administrator.'},
+    {ico:'SERVICENOW', title:'CAD Certified', desc:'Certified Application Developer.'},
+    {ico:'GEEKSFORGEEKS', title:'Active Profile', desc:'Consistent problem-solving practice.'},
+  ];
+  return (
+    <section id="achievements">
+      <div className="wrap">
+        <Reveal>
+        <p className="code-label">Achievements</p>
+        <div className="ach-grid">
+          {items.map((it,i)=>(
+            <Reveal key={i} delay={i*60}>
+              <div className="ach-card glass">
+                <span className="ico">{it.ico}</span>
+                <b>{it.title}</b>
+                <span>{it.desc}</span>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Education(){
+  const edu = [
+    {school:'Mohan Babu University', degree:'Bachelor of Computer Science', meta:'Expected 2027', detail:'CGPA: 9.18 / 10'},
+    {school:'Sri Chaitanya Junior College', degree:'Intermediate', meta:'2021 – 2023', detail:'Percentage: 95.8%'},
+    {school:'Sri Chaitanya', degree:'SSC', meta:'2020 – 2021', detail:'Percentage: 100%'},
+  ];
+  return (
+    <section id="education" style={{background:'var(--bg-soft)'}}>
+      <div className="wrap">
+        <Reveal>
+        <p className="code-label">Education</p>
+        <div className="edu-list">
+          {edu.map((e,i)=>(
+            <div className="edu-item" key={i}>
+              <h3>{e.school}</h3>
+              <div className="meta">{e.degree} · {e.meta}</div>
+              <div className="detail">{e.detail}</div>
+            </div>
+          ))}
+        </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Contact(){
+  const links = [
+    {label:'Email', href:'mailto:vallurupraveenreddy11112005@gmail.com'},
+    {label:'Phone', href:'tel:+919390701369'},
+    {label:'LinkedIn ↗', href:'https://www.linkedin.com/in/valluru-praveen-reddy-218389351/'},
+    {label:'GitHub ↗', href:'https://github.com/vallurupraveenreddy'},
+    {label:'LeetCode ↗', href:'https://leetcode.com/u/vallurupraveenreddy/'},
+    {label:'GeeksforGeeks ↗', href:'https://www.geeksforgeeks.org/profile/vallurupraveen7ln5'},
+  ];
+  return (
+    <section id="contact">
+      <div className="wrap">
+        <Reveal>
+        <div className="contact-panel glass">
+          <h2><span className="grad-text">Let's build something.</span></h2>
+          <p>Kamalapuram, Kadapa, Andhra Pradesh, India — open to Software Development Engineer roles.</p>
+          <div className="contact-links">
+            {links.map(l=>(
+              <a key={l.label} className="btn btn-ghost" href={l.href} target={l.href.startsWith('http')?'_blank':undefined} rel="noopener noreferrer">{l.label}</a>
+            ))}
+          </div>
+        </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Footer(){
+  return <footer>designed &amp; built by Valluru Praveen Kumar Reddy · React · {new Date().getFullYear()}</footer>;
+}
+
+function App(){
+  return (
+    <React.Fragment>
+      <div className="noise"></div>
+      <div className="orb orb1"></div>
+      <div className="orb orb2"></div>
+      <div className="orb orb3"></div>
+      <CursorGlow/>
+      <ScrollProgress/>
+      <Nav/>
+      <Hero/>
+      <Marquee/>
+      <About/>
+      <Skills/>
+      <Projects/>
+      <RecruiterConsole/>
+      <Achievements/>
+      <Education/>
+      <Contact/>
+      <Footer/>
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
